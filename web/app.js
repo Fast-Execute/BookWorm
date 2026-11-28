@@ -54,7 +54,6 @@ function filterBooks() {
 async function loadBooks() {
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     status.textContent = "Supabase configuration is not connected yet. The frontend is ready for the SQL-backed database.";
-    renderBooks([]);
     return;
   }
 
@@ -78,6 +77,10 @@ search.addEventListener("input", filterBooks);
 
 document.querySelector("#admin-entry").addEventListener("click", () => {
   document.querySelector("#admin-dialog").showModal();
+});
+
+document.querySelector("#admin-close").addEventListener("click", () => {
+  document.querySelector("#admin-dialog").close();
 });
 
 document.querySelector("#admin-form").addEventListener("submit", event => {

@@ -1,8 +1,8 @@
 -- BookWorm private PDF storage
 -- Run after the database schema.
 
-insert into storage.buckets (id, name, public)
-values ('books', 'books', false)
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('books', 'books', false, 15728640)
 on conflict (id) do update set public = false, file_size_limit = 15728640;
 
 -- Authenticated readers may download objects only when application policy permits.
