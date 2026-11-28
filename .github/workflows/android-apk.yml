@@ -24,11 +24,13 @@ jobs:
           channel: stable
           cache: true
 
-      # The repository currently contains Dart source but no Android Gradle
-      # platform scaffold. Generate the standard Android host project before
-      # resolving packages and compiling the APK.
-      - name: Generate Android platform project
-        run: flutter create --platforms=android --project-name bookworm .
+      # Replace only the Android host project with a clean Flutter-generated
+      # scaffold. Keep BookWorm's Dart code, assets and pubspec.yaml intact.
+      - name: Regenerate Android Gradle project
+        run: |
+          rm -rf android
+          flutter create --platforms=android --project-name bookworm --org com.fast_execute /tmp/bookworm_android
+          cp -R /tmp/bookworm_android/android ./android
 
       - name: Install dependencies
         run: flutter pub get
