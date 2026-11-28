@@ -1,0 +1,10 @@
+{
+  "name": "bookworm",
+  "compatibility_date": "2026-11-28",
+  // Static site only: publish the web client.
+  "assets": {
+    "directory": "./web"
+  },
+  // Required by "wrangler preview" for branch builds.
+  "previews": {}
+}
