@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookWorm digital library">
+  <title>BookWorm — Digital Library</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="BookWorm home">
+      <span class="brand-mark">b.</span>
+      <span>BookWorm</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#library">Library</a>
+      <a href="#progress">My Progress</a>
+      <button id="admin-entry" class="ghost-button" type="button" aria-label="Open administrator login">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR DIGITAL LIBRARY</p>
+        <h1>Read more.<br><span>Go further.</span></h1>
+        <p class="hero-text">Discover your books, continue where you stopped, and build a reading habit one page at a time.</p>
+        <a class="primary-button" href="#library">Explore the library</a>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="book-stack">
+          <div class="book book-one">BOOK<br>WORM</div>
+          <div class="book book-two">READ<br>GROW</div>
+          <div class="book book-three">YOUR<br>NEXT<br>CHAPTER</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIBRARY</p>
+          <h2>Available books</h2>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Search books</span>
+          <input id="book-search" type="search" placeholder="Search title or author…">
+        </label>
+      </div>
+      <div id="book-grid" class="book-grid" aria-live="polite"></div>
+      <p id="library-status" class="status">Loading library…</p>
+    </section>
+
+    <section id="progress" class="section progress-section">
+      <div>
+        <p class="eyebrow">READING PROGRESS</p>
+        <h2>Your next page is waiting.</h2>
+        <p>Sign in to save reading progress across your devices.</p>
+      </div>
+      <button id="sign-in" class="primary-button" type="button">Sign in</button>
+    </section>
+  </main>
+
+  <dialog id="admin-dialog" class="dialog">
+    <form method="dialog" class="dialog-card" id="admin-form">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h2>BookWorm Admin</h2>
+      <p class="muted">Administrator authorization is enforced by Supabase. The hidden entry gesture is only a doorway, not a security control.</p>
+      <label>Email<input id="admin-email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="admin-password" type="password" autocomplete="current-password" required></label>
+      <button class="primary-button" type="submit">Sign in</button>
+      <p id="admin-status" class="status"></p>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>BookWorm</span>
+    <span>Read. Track. Grow.</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
