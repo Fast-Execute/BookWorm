@@ -2,13 +2,19 @@
 
 ## Product layers
 
-### Client
+### Web client
 
-The BookWorm application provides the reader experience, library browsing, PDF reading, reading progress, and administrator workflows.
+The primary browser experience uses HTML for structure, CSS for presentation and responsive design, and JavaScript only as the browser integration layer for Supabase.
 
-### Cloud
+The web client provides library browsing, search, reading-progress entry points, and administrator workflows.
 
-The production architecture will use authenticated cloud services for user accounts, book metadata, secure PDF storage, reading progress, rewards, and administration.
+### Database and cloud
+
+Supabase/PostgreSQL provides the SQL database, authentication, Row Level Security, and private PDF storage.
+
+### SQL source of truth
+
+The sql directory contains the database migrations and security policies. Database permissions must remain enforced server-side; frontend controls are never considered security boundaries.
 
 ### Reward system
 
@@ -16,15 +22,15 @@ The reward system is intended to connect verified rewarded-ad completions to eli
 
 ## Repository organization
 
-- `flutter_app/` — primary BookWorm application
-- `python/` — Python utilities and backend-oriented experiments
-- `javascript/` — JavaScript/TypeScript work
-- `sql/` — database schemas and queries
-- `web/` — HTML/CSS web demonstrations
-- `java/` — Java examples
-- `cpp/` — C/C++ examples
-- `docs/` — project documentation
+- web/ — primary HTML/CSS browser client
+- sql/ — database schemas, security policies, and queries
+- flutter_app/ — legacy/mobile client retained during migration
+- python/ — Python utilities and backend-oriented experiments
+- javascript/ — JavaScript/TypeScript experiments
+- java/ — Java examples
+- cpp/ — C/C++ examples
+- docs/ — project documentation
 
 ## Admin entrance
 
-The current product design preserves the seven-tap `b.` logo gesture. It should only reveal the admin interface; actual authorization must be enforced by the backend.
+The product design preserves the seven-tap b. logo gesture. It should only reveal the admin interface; actual authorization is enforced by Supabase Auth and the admin_users database allowlist.
